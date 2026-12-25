@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07163d">
+  <meta name="description" content="작품 속 캐릭터들이 전하는 크리스마스 인사와 특별 일러스트를 만나 보세요.">
+  <title>눈 내리는 밤의 초대장</title>
+  <link rel="icon" href="snowflake.svg" type="image/svg+xml">
+  <link rel="preload" href="images/midwinter.webp" as="image" media="(min-aspect-ratio: 6/5)">
+  <link rel="preload" href="images/midwinter-portrait.webp" as="image" media="(aspect-ratio < 6/5)">
+  <link rel="preload" href="fonts/greeting.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="data.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="spark" viewBox="0 0 20 26">
+      <path fill="currentColor" stroke="none" d="M10 0C11.3 10.5 12.2 11.4 20 13 12.2 14.6 11.3 15.5 10 26 8.7 15.5 7.8 14.6 0 13 7.8 11.4 8.7 10.5 10 0Z"/>
+    </symbol>
+    <symbol id="flake" viewBox="0 0 24 24">
+      <path d="M12 1v22M8.8 3.1 12 6.3l3.2-3.2M8.8 20.9l3.2-3.2 3.2 3.2M2.47 6.5l19.06 11M2.7 10.32l4.37-1.17-1.17-4.37M21.3 13.68l-4.37 1.17 1.17 4.37M2.47 17.5l19.06-11M2.7 13.68l4.37 1.17-1.17 4.37M21.3 10.32l-4.37-1.17 1.17-4.37"/>
+    </symbol>
+    <symbol id="tiles" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/>
+      <rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>
+    </symbol>
+    <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="prev" viewBox="0 0 24 24"><path d="M15.5 4 7.5 12l8 8"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m8.5 4 8 8-8 8"/></symbol>
+    <symbol id="more" viewBox="0 0 24 24"><path fill="currentColor" d="M5 8h14l-7 9Z"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24">
+      <path d="M2 12S5.8 5 12 5s10 7 10 7-3.8 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/>
+    </symbol>
+    <symbol id="eye-off" viewBox="0 0 24 24">
+      <path d="m3 3 18 18M6.3 7C3.7 8.8 2 12 2 12s3.8 7 10 7c1.6 0 3.1-.5 4.4-1.2M10 5.2a10 10 0 0 1 2-.2c6.2 0 10 7 10 7s-.8 1.5-2.3 3.1M9.8 9.8a3.1 3.1 0 0 0 4.4 4.4"/>
+    </symbol>
+  </svg>
+
+  <div class="landscape" aria-hidden="true"></div>
+  <div class="snowfall" id="snow" aria-hidden="true"></div>
+  <nav class="toolbar" aria-label="메뉴">
+    <button type="button" class="glass" id="home" hidden>
+      <svg aria-hidden="true"><use href="#tiles"/></svg>작품 목록
+    </button>
+    <button type="button" class="glass" id="rename" title="닉네임 바꾸기" hidden>
+      <svg aria-hidden="true"><use href="#person"/></svg><span id="guest"></span>
+    </button>
+    <button type="button" class="glass" id="weather" role="switch" aria-checked="true" aria-label="눈 효과">
+      <svg aria-hidden="true"><use href="#flake"/></svg>눈 효과<span class="switch" aria-hidden="true"></span>
+    </button>
+  </nav>
+
+  <main id="gallery">
+    <header class="masthead">
+      <div class="greeting" aria-hidden="true" lang="en">
+        <span class="starlight"><svg><use href="#spark"/></svg><svg><use href="#spark"/></svg><svg><use href="#spark"/></svg></span>
+        <span class="script">Merry Christmas</span>
+        <span class="starlight"><svg><use href="#spark"/></svg><svg><use href="#spark"/></svg><svg><use href="#spark"/></svg></span>
+      </div>
+      <h1 id="heading" tabindex="-1">눈 내리는 밤의 초대장</h1>
+      <p class="instruction"><span class="rule" aria-hidden="true"></span><span id="hint">작품을 선택해 주세요</span><span class="rule" aria-hidden="true"></span></p>
+    </header>
+    <section class="collection" id="cards" aria-labelledby="hint"></section>
+    <noscript>브라우저에서 자바스크립트를 켜면 작품을 볼 수 있어요.</noscript>
+    <div class="endmark" aria-hidden="true"><span class="rule"></span><svg><use href="#flake"/></svg><span class="rule"></span></div>
+  </main>
+
+  <dialog id="viewer" aria-labelledby="speaker" aria-describedby="spoken">
+    <div class="stage">
+      <div class="haze" aria-hidden="true"><img id="backdrop" alt=""></div>
+      <div class="frame"><img id="illustration" alt="" draggable="false"></div>
+      <div class="controls">
+        <h2 id="work-title"></h2>
+        <div class="actions">
+          <button class="glass round" type="button" id="toggle-line" aria-label="대사 숨기기" title="대사 숨기기 (H)">
+            <svg aria-hidden="true"><use href="#eye"/></svg>
+          </button>
+          <a class="glass" id="download" download aria-label="이미지 다운로드" title="이미지 다운로드">
+            <svg aria-hidden="true"><use href="#save"/></svg><span>이미지 다운로드</span>
+          </a>
+          <button class="glass round" type="button" id="exit" aria-label="닫기" title="닫기 (Esc)">
+            <svg aria-hidden="true"><use href="#close"/></svg>
+          </button>
+        </div>
+      </div>
+      <button class="glass round turn previous" type="button" id="previous" aria-label="이전 캐릭터" title="이전 캐릭터">
+        <svg aria-hidden="true"><use href="#prev"/></svg>
+      </button>
+      <button class="glass round turn following" type="button" id="following" aria-label="다음 캐릭터" title="다음 캐릭터">
+        <svg aria-hidden="true"><use href="#next"/></svg>
+      </button>
+      <div class="dialogue" id="dialogue">
+        <div class="ribbon">
+          <svg aria-hidden="true"><use href="#spark"/></svg>
+          <h3 id="speaker"></h3>
+          <svg aria-hidden="true"><use href="#spark"/></svg>
+        </div>
+        <p id="quote" aria-hidden="true"><span id="said"></span><span id="unsaid"></span></p>
+        <p id="spoken" class="sr-only" aria-live="polite"></p>
+        <button type="button" id="advance" aria-label="다음 대사" autofocus>
+          <svg aria-hidden="true"><use href="#more"/></svg>
+        </button>
+      </div>
+      <p id="image-error" role="status" hidden>이미지를 불러오지 못했어요.</p>
+    </div>
+  </dialog>
+
+  <dialog id="entry" aria-labelledby="entry-title">
+    <form id="entry-form" method="dialog">
+      <p class="script" lang="en" aria-hidden="true">Merry Christmas</p>
+      <h2 id="entry-title"></h2>
+      <label for="nickname">초대장에 적을 이름을 알려 주세요</label>
+      <input id="nickname" type="text" maxlength="12" autocomplete="nickname" spellcheck="false" placeholder="닉네임 (12자까지)" required autofocus>
+      <button type="submit" id="enter">입장하기</button>
+    </form>
+  </dialog>
+</body>
+</html>
